@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GDScript 연습장 (Godot 4.x)</title>
+<meta name="claude:search" content="Godot 4.x용 GDScript 연습 사이트. 2D·3D·공통 필터로 코드 조각을 고르고, 반투명 코드 따라 치는 타자 연습, 빈칸 채우기, 줄 순서 맞추기, 떨어지는 단어 타자 게임을 할 수 있다. 코드 에디터 같은 푸른 톤의 학습 도구.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5fa,#11151c);--fg:light-dark(#1a2230,#e4e9f2);--cd:light-dark(#fff,#1b212c);--mu:light-dark(#66728a,#8b96ad);--ac:#478cbf;--ok:light-dark(#128a4c,#4cd08a);--bd:light-dark(#dde3ee,#2a3241);--er:light-dark(#d23a4a,#ff6b7a);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+.w{max-width:980px;margin:auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:0 0 2px}h3{margin:0 0 6px;font-size:16px}
+.mu{color:var(--mu);font-size:13px;margin:6px 0}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.b{border:1px solid var(--bd);background:var(--cd);color:var(--fg);padding:8px 13px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.b.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.g{display:grid;gap:12px;grid-template-columns:1.6fr 1fr}
+@media(max-width:720px){.g{grid-template-columns:1fr}}
+.cd{position:relative;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.tg{font-size:12px;color:var(--ac);border:1px solid var(--ac);border-radius:6px;padding:0 6px;margin-left:6px}
+pre{margin:0;font:14px/1.75 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.gh{opacity:.3}.ok{color:var(--ok)}.bad{background:var(--er);color:#fff}.cur{background:var(--ac);color:#fff;border-radius:2px}
+.ta{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;font-size:16px;border:0}
+.in{width:100%;font:16px inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--fg)}
+#sb{display:flex;gap:8px}#sb select{flex:1}
+pre input{font:16px ui-monospace,Menlo,Consolas,monospace;padding:0 2px;border:0;border-bottom:2px solid var(--ac);background:transparent;color:var(--fg);outline:0;border-radius:0}
+pre input.ok{border-color:var(--ok)}pre input.bad{background:transparent;color:var(--er);border-color:var(--er)}
+.ln{display:block;width:100%;text-align:left;font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:5px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+.ln.bad{background:var(--er);color:#fff}
+canvas{width:100%;display:block;border-radius:8px;background:var(--bg);color:var(--fg);margin:8px 0}
+:root{--bg:light-dark(#f4f6f9,#0d1117);--cd:light-dark(#fff,#161b22);--bd:light-dark(#dde2ea,#262d38);--fg:light-dark(#1b2330,#e6eaf0);--mu:light-dark(#5b6678,#8b95a7);--ac:light-dark(#2d6a9a,#5ba2d6);--on:light-dark(#fff,#0b1220);--ok:light-dark(#0f7a43,#3fcf8e);--er:light-dark(#c9303f,#ff6b7a)}
+body{font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+.w{max-width:1040px;padding:20px 16px 48px}
+.hd{display:flex;gap:14px;align-items:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--bd)}
+.lg{width:44px;height:44px;flex:none;border-radius:10px;background:var(--ac);color:var(--on);display:grid;place-items:center;font:700 15px "JetBrains Mono",ui-monospace,monospace}
+h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hd .mu{margin:2px 0 0}
+#fl{margin:0 0 10px}
+#tb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--cd);border:1px solid var(--bd);border-radius:10px;margin:0 0 12px}
+#tb .b{border:0;background:transparent;border-radius:7px;padding:9px 4px;color:var(--mu);font-weight:500}
+#tb .b.on{background:var(--ac);color:var(--on)}
+.b{border-radius:8px;transition:border-color .15s}
+.b:hover{border-color:var(--ac)}
+.b.on{color:var(--on)}
+.cd{border-radius:10px;padding:16px}
+.g>.cd:first-child{padding-top:0;overflow:hidden}
+.g>.cd:first-child::before{content:"script.gd";display:block;margin:0 -16px 14px;padding:9px 16px;border-bottom:1px solid var(--bd);font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--mu);background:color-mix(in srgb,var(--bd) 35%,transparent)}
+.g>.cd:last-child{border-left:3px solid var(--ac);align-self:start}
+.cd h3{font-weight:700}
+.cd p{line-height:1.7}
+.tg{border:0;border-radius:99px;padding:1px 9px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-weight:500}
+pre,.ln{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+pre{font-size:13.5px;line-height:1.85}
+pre span.ok{color:var(--fg)}
+.gh{opacity:.32}
+.cur{background:color-mix(in srgb,var(--ac) 35%,transparent);color:var(--fg);box-shadow:inset 0 -2px var(--ac)}
+.bad{background:color-mix(in srgb,var(--er) 25%,transparent);color:var(--er)}
+.in{border-radius:8px;padding:10px 12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ln:hover{border-color:var(--ac)}
+canvas{border:1px solid var(--bd);border-radius:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hd"><div class="lg">{ }</div><div><h1>GDScript 연습장</h1><div class="mu">Godot 4.x 전용 · 2D 게임 중심 · 타자·빈칸·순서·게임</div></div></header>
+<div class="r" id="fl"></div>
+<div class="r" id="tb"></div>
+<div id="sb"></div>
+<div id="main" style="margin-top:12px"></div>
+</div>
+<script>
+const S=[
+{t:'8방향 이동',c:'2d',d:'Input.get_vector가 네 방향 입력을 하나의 Vector2로 합쳐 줘요. velocity에 속도를 곱하고 move_and_slide()를 부르면 충돌을 처리하며 움직여요. Godot 4에서 velocity는 CharacterBody2D 내장 속성이에요.',k:`extends CharacterBody2D
+
+@export var speed := 300.0
+
+func _physics_process(delta):
+  var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+  velocity = dir * speed
+  move_and_slide()`},
+{t:'플랫포머 점프',c:'2d',d:'중력은 프로젝트 설정에서 읽어 매 프레임 velocity.y에 더해요. 바닥에 있을 때만 점프 값을 넣고, 2D에서는 y가 아래쪽이라 점프는 음수예요.',k:`extends CharacterBody2D
+
+const SPEED = 250.0
+const JUMP = -400.0
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+func _physics_process(delta):
+  if not is_on_floor():
+    velocity.y += gravity * delta
+  if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+    velocity.y = JUMP
+  velocity.x = Input.get_axis("ui_left", "ui_right") * SPEED
+  move_and_slide()`},
+{t:'마우스 방향 발사',c:'2d',d:'look_at으로 마우스 쪽을 바라보고, PackedScene의 instantiate()로 총알을 만들어 현재 씬에 붙여요. Godot 3의 instance()가 4에서 instantiate()로 바뀌었어요.',k:`extends Node2D
+
+@export var bullet_scene: PackedScene
+
+func _process(_delta):
+  look_at(get_global_mouse_position())
+  if Input.is_action_just_pressed("shoot"):
+    var b = bullet_scene.instantiate()
+    b.global_position = global_position
+    b.rotation = rotation
+    get_tree().current_scene.add_child(b)`},
+{t:'총알 Area2D',c:'2d',d:'transform.x는 노드가 바라보는 앞 방향이에요. Area2D의 body_entered 시그널로 맞은 대상을 받고, queue_free()로 안전하게 삭제해요.',k:`extends Area2D
+
+var speed := 600.0
+
+func _physics_process(delta):
+  position += transform.x * speed * delta
+
+func _on_body_entered(body):
+  if body.has_method("take_damage"):
+    body.take_damage(10)
+  queue_free()`},
+{t:'트윈 팝 효과',c:'2d',d:'Godot 4는 create_tween()으로 코드만으로 애니메이션을 이어 붙여요. 한 트윈 안의 tween_property는 순서대로 실행돼요.',k:`extends Sprite2D
+
+func pop():
+  var tw := create_tween()
+  tw.tween_property(self, "scale", Vector2(1.4, 1.4), 0.1)
+  tw.tween_property(self, "scale", Vector2.ONE, 0.2)`},
+{t:'3D 걷기 (FPS)',c:'3d',d:'입력 방향을 몸의 basis로 변환해 바라보는 방향 기준으로 움직여요. normalized()로 대각선이 빨라지는 걸 막아요.',k:`extends CharacterBody3D
+
+const SPEED = 5.0
+
+func _physics_process(delta):
+  var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+  var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
+  velocity.x = dir.x * SPEED
+  velocity.z = dir.z * SPEED
+  move_and_slide()`},
+{t:'마우스 시점',c:'3d',d:'좌우는 몸통(rotate_y), 상하는 카메라(rotate_x)를 돌려요. clamp로 카메라가 뒤집히지 않게 막아요.',k:`extends Node3D
+
+@onready var cam: Camera3D = $Camera3D
+const SENS = 0.003
+
+func _ready():
+  Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event):
+  if event is InputEventMouseMotion:
+    rotate_y(-event.relative.x * SENS)
+    cam.rotate_x(-event.relative.y * SENS)
+    cam.rotation.x = clamp(cam.rotation.x, -1.4, 1.4)`},
+{t:'레이캐스트 사격',c:'3d',d:'direct_space_state의 intersect_ray로 광선을 쏴 맞은 물체를 찾아요. Godot 4는 PhysicsRayQueryParameters3D.create로 쿼리를 만들어요.',k:`extends Camera3D
+
+func shoot():
+  var space := get_world_3d().direct_space_state
+  var from := global_position
+  var to := from + -global_transform.basis.z * 100.0
+  var q := PhysicsRayQueryParameters3D.create(from, to)
+  var hit := space.intersect_ray(q)
+  if hit:
+    print(hit.collider.name)`},
+{t:'3D 박스 스폰',c:'3d',d:'new()로 노드를 코드에서 만들고 mesh와 위치를 정해 add_child 해요. randf_range로 무작위 위치를 줘요.',k:`extends Node3D
+
+func spawn_box():
+  var m := MeshInstance3D.new()
+  m.mesh = BoxMesh.new()
+  m.position = Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
+  add_child(m)`},
+{t:'시그널과 세터',c:'co',d:'Godot 4 시그널은 객체라서 emit()과 connect(함수)로 써요. 변수 아래 set(v): 블록은 값이 바뀔 때마다 실행되는 세터예요.',k:`extends Node
+
+signal health_changed(value)
+
+var hp := 100:
+  set(v):
+    hp = clampi(v, 0, 100)
+    health_changed.emit(hp)
+
+func _ready():
+  health_changed.connect(_on_health_changed)
+  hp -= 30
+
+func _on_health_changed(value):
+  print("HP: ", value)`},
+{t:'세이브 / 로드',c:'co',d:'user:// 경로에 JSON 문자열로 저장해요. Godot 4에서는 FileAccess.open이 파일 객체를 바로 돌려주고, parse_string으로 Dictionary로 되돌려요.',k:`extends Node
+
+const PATH = "user://save.json"
+
+func save_game(data: Dictionary):
+  var f := FileAccess.open(PATH, FileAccess.WRITE)
+  f.store_string(JSON.stringify(data))
+
+func load_game() -> Dictionary:
+  if not FileAccess.file_exists(PATH):
+    return {}
+  var f := FileAccess.open(PATH, FileAccess.READ)
+  return JSON.parse_string(f.get_as_text())`},
+{t:'match 상태 머신',c:'co',d:'enum으로 상태를 정의하고 match로 분기해요. 밑줄 _ 는 나머지 모든 경우(default)를 뜻해요.',k:`extends Node
+
+enum State { IDLE, RUN, JUMP }
+var state := State.IDLE
+
+func update_state(speed: float):
+  match state:
+    State.IDLE:
+      if speed > 0:
+        state = State.RUN
+    State.RUN:
+      if speed == 0:
+        state = State.IDLE
+    _:
+      pass`},
+{t:'await 카운트다운',c:'co',d:'await는 시그널이 올 때까지 함수를 잠시 멈춰요. Godot 3의 yield를 대체했고, 타이머의 timeout을 기다리면 지연을 쉽게 만들 수 있어요.',k:`extends Node
+
+func countdown():
+  for i in range(3, 0, -1):
+    print(i)
+    await get_tree().create_timer(1.0).timeout
+  print("Go!")`},
+{t:'커스텀 Resource',c:'co',d:'class_name과 Resource를 쓰면 인스펙터에서 편집 가능한 데이터 에셋이 돼요. @export_range로 값의 범위도 제한할 수 있어요.',k:`class_name ItemData
+extends Resource
+
+@export var title := "Potion"
+@export var price := 50
+@export_range(0, 99) var stack := 1`},
+{t:'가속/마찰 이동',c:'tv',d:'move_toward는 현재 속도를 목표 속도 쪽으로 조금씩 옮겨요. 입력이 있으면 가속, 없으면 마찰로 0까지 줄여서 미끄러지는 느낌을 내요.',k:`extends CharacterBody2D
+
+@export var speed := 200.0
+@export var accel := 1200.0
+@export var friction := 1000.0
+
+func _physics_process(delta):
+  var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+  if dir != Vector2.ZERO:
+    velocity = velocity.move_toward(dir * speed, accel * delta)
+  else:
+    velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+  move_and_slide()`},
+{t:'대시',c:'tv',d:'dashing 플래그로 대시 중에만 속도를 키워요. await 타이머로 짧은 시간 뒤 자동 종료해요.',k:`extends CharacterBody2D
+
+var dashing := false
+var dash_dir := Vector2.ZERO
+
+func _physics_process(_delta):
+  var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+  if Input.is_action_just_pressed("ui_accept") and not dashing and dir != Vector2.ZERO:
+    dash(dir)
+  velocity = dash_dir * 600.0 if dashing else dir * 200.0
+  move_and_slide()
+
+func dash(dir: Vector2):
+  dashing = true
+  dash_dir = dir
+  await get_tree().create_timer(0.15).timeout
+  dashing = false`},
+{t:'방향별 애니메이션',c:'tv',d:'마지막으로 바라본 방향(facing)을 기억해서 멈췄을 때도 그 방향 idle을 재생해요. x축과 y축 중 입력이 큰 쪽을 방향으로 정해요.',k:`extends CharacterBody2D
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+var facing := "down"
+
+func _physics_process(_delta):
+  var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+  velocity = dir * 200.0
+  move_and_slide()
+  if dir == Vector2.ZERO:
+    anim.play("idle_" + facing)
+    return
+  if abs(dir.x) > abs(dir.y):
+    facing = "right" if dir.x > 0 else "left"
+  else:
+    facing = "down" if dir.y > 0 else "up"
+  anim.play("walk_" + facing)`},
+{t:'카메라 따라가기',c:'tv',d:'Camera2D의 position_smoothing으로 플레이어를 부드럽게 따라가요. 타깃은 인스펙터에서 @export로 연결해요.',k:`extends Camera2D
+
+@export var target: Node2D
+
+func _ready():
+  position_smoothing_enabled = true
+  position_smoothing_speed = 6.0
+
+func _process(_delta):
+  if target:
+    global_position = target.global_position`},
+{t:'화면 흔들기',c:'tv',d:'strength를 lerpf로 0까지 줄이면서 매 프레임 offset을 랜덤하게 흔들어요. 피격이나 폭발 때 shake(8.0)처럼 불러요.',k:`extends Camera2D
+
+var strength := 0.0
+
+func shake(power: float):
+  strength = power
+
+func _process(delta):
+  strength = lerpf(strength, 0.0, 8.0 * delta)
+  offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength`},
+{t:'플레이어 추적 적',c:'tv',d:'player 그룹의 첫 노드를 찾아 direction_to로 방향을 구하고 속도를 곱해요. 플레이어 씬에 add_to_group("player")를 해 두세요.',k:`extends CharacterBody2D
+
+@export var speed := 90.0
+var player: Node2D
+
+func _ready():
+  player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(_delta):
+  if player:
+    var dir := global_position.direction_to(player.global_position)
+    velocity = dir * speed
+    move_and_slide()`},
+{t:'길찾기 NavigationAgent2D',c:'tv',d:'벽을 돌아가는 길찾기예요. 목표를 target_position에 넣고, 매 프레임 get_next_path_position 쪽으로 걸어가요.',k:`extends CharacterBody2D
+
+@onready var agent: NavigationAgent2D = $NavigationAgent2D
+@export var speed := 100.0
+
+func _physics_process(_delta):
+  if agent.is_navigation_finished():
+    return
+  var next := agent.get_next_path_position()
+  velocity = global_position.direction_to(next) * speed
+  move_and_slide()
+
+func set_target(pos: Vector2):
+  agent.target_position = pos`},
+{t:'적 상태 전환',c:'tv',d:'거리에 따라 IDLE, CHASE, ATTACK을 고르고 match로 행동을 나눠요. 한 줄 삼항식(A if 조건 else B)을 이어 쓸 수 있어요.',k:`extends CharacterBody2D
+
+enum { IDLE, CHASE, ATTACK }
+var state := IDLE
+@onready var player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(_delta):
+  var d := global_position.distance_to(player.global_position)
+  state = ATTACK if d < 30 else CHASE if d < 250 else IDLE
+  match state:
+    CHASE:
+      velocity = global_position.direction_to(player.global_position) * 80.0
+    _:
+      velocity = Vector2.ZERO
+  move_and_slide()`},
+{t:'체력 컴포넌트',c:'tv',d:'체력을 별도 노드로 분리하면 플레이어와 적이 같이 써요. 변경과 사망은 시그널로 알려서 UI와 연결해요.',k:`class_name Health
+extends Node
+
+signal died
+signal changed(hp)
+
+@export var max_hp := 100
+@onready var hp := max_hp
+
+func damage(n: int):
+  hp = maxi(hp - n, 0)
+  changed.emit(hp)
+  if hp == 0:
+    died.emit()`},
+{t:'쿨다운 발사',c:'tv',d:'can_shoot 플래그와 await 타이머로 연사 속도를 제한해요. 총알은 instantiate로 만들어 현재 씬에 붙여요.',k:`extends Node2D
+
+@export var bullet_scene: PackedScene
+@export var cooldown := 0.25
+var can_shoot := true
+
+func _process(_delta):
+  if Input.is_action_pressed("ui_accept") and can_shoot:
+    shoot()
+
+func shoot():
+  can_shoot = false
+  var b = bullet_scene.instantiate()
+  b.global_position = global_position
+  b.rotation = global_rotation
+  get_tree().current_scene.add_child(b)
+  await get_tree().create_timer(cooldown).timeout
+  can_shoot = true`},
+{t:'화면 밖 총알 삭제',c:'tv',d:'VisibleOnScreenNotifier2D의 screen_exited 시그널을 queue_free에 바로 연결해요. 멀리 나간 총알이 계속 남는 걸 막아요.',k:`extends Area2D
+
+var dir := Vector2.RIGHT
+var speed := 500.0
+
+func _ready():
+  $VisibleOnScreenNotifier2D.screen_exited.connect(queue_free)
+
+func _physics_process(delta):
+  position += dir * speed * delta`},
+{t:'적 스포너',c:'tv',d:'Timer의 timeout에 연결해서 플레이어 주변 원 위의 무작위 지점에 적을 만들어요. TAU는 한 바퀴(2π)예요.',k:`extends Node2D
+
+@export var enemy_scene: PackedScene
+@export var radius := 400.0
+
+func _on_timer_timeout():
+  var e = enemy_scene.instantiate()
+  var angle := randf() * TAU
+  e.global_position = global_position + Vector2.from_angle(angle) * radius
+  get_parent().add_child(e)`},
+{t:'코인 줍기',c:'tv',d:'Area2D의 body_entered 시그널에서 그룹으로 플레이어인지 확인하고, 값을 넘긴 뒤 자신을 삭제해요.',k:`extends Area2D
+
+@export var value := 1
+
+func _on_body_entered(body):
+  if body.is_in_group("player"):
+    body.add_coin(value)
+    queue_free()`},
+{t:'딕셔너리 인벤토리',c:'tv',d:'아이템 id를 키, 개수를 값으로 가진 Dictionary예요. get(키, 기본값)으로 없는 아이템도 안전하게 다뤄요.',k:`extends Node
+
+var items := {}
+
+func add_item(id: String, amount := 1):
+  items[id] = items.get(id, 0) + amount
+
+func remove_item(id: String, amount := 1) -> bool:
+  if items.get(id, 0) < amount:
+    return false
+  items[id] -= amount
+  if items[id] == 0:
+    items.erase(id)
+  return true`},
+{t:'상호작용 키',c:'tv',d:'플레이어 앞의 Area2D가 겹친 영역을 get_overlapping_areas로 조사해요. interact 메서드가 있는 대상만 호출해요.',k:`extends Area2D
+
+func _unhandled_input(event):
+  if event.is_action_pressed("ui_accept"):
+    for a in get_overlapping_areas():
+      if a.has_method("interact"):
+        a.interact()
+        break`},
+{t:'대사 타자기 효과',c:'tv',d:'Label의 visible_ratio를 0에서 1로 트윈하면 글자가 한 글자씩 나타나요. 글자 수에 비례해 시간을 줘요.',k:`extends Label
+
+func say(msg: String):
+  text = msg
+  visible_ratio = 0.0
+  var tw := create_tween()
+  tw.tween_property(self, "visible_ratio", 1.0, msg.length() * 0.04)`},
+{t:'이벤트 버스 오토로드',c:'tv',d:'오토로드에 시그널만 모아 두면 서로 모르는 노드끼리도 통신해요. 어디서든 Events.enemy_died.emit(pos)처럼 써요.',k:`extends Node
+
+signal enemy_died(pos)
+signal player_hit(damage)
+signal coin_picked(amount)`},
+{t:'타일맵 칸 지우기',c:'tv',d:'Godot 4.3 이상의 TileMapLayer예요. local_to_map으로 마우스 위치를 타일 좌표(Vector2i)로 바꾸고 erase_cell로 지워요.',k:`extends TileMapLayer
+
+func cell_under_mouse() -> Vector2i:
+  return local_to_map(get_local_mouse_position())
+
+func _unhandled_input(event):
+  if event is InputEventMouseButton and event.pressed:
+    erase_cell(cell_under_mouse())`},
+{t:'타일 단위 이동',c:'tv',d:'로그라이크처럼 한 칸씩 움직여요. 트윈이 끝날 때까지 moving으로 입력을 막고, await tw.finished로 기다려요.',k:`extends Node2D
+
+const TILE := 16
+var moving := false
+
+func _process(_delta):
+  if moving:
+    return
+  var dir := Vector2i(Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down").round())
+  if dir != Vector2i.ZERO:
+    moving = true
+    var tw := create_tween()
+    tw.tween_property(self, "position", position + Vector2(dir * TILE), 0.15)
+    await tw.finished
+    moving = false`},
+{t:'피격 깜빡임',c:'tv',d:'modulate를 빨강으로 바꾼 뒤 트윈으로 원래 흰색으로 돌려요. 흰색 modulate는 원본 색 그대로예요.',k:`extends Sprite2D
+
+func hit_flash():
+  modulate = Color.RED
+  var tw := create_tween()
+  tw.tween_property(self, "modulate", Color.WHITE, 0.2)`},
+{t:'넉백',c:'tv',d:'맞은 순간 공격자 반대 방향으로 큰 속도를 주고, 매 프레임 move_toward로 0까지 줄여요.',k:`extends CharacterBody2D
+
+var knockback := Vector2.ZERO
+
+func hit(from: Vector2):
+  knockback = from.direction_to(global_position) * 300.0
+
+func _physics_process(delta):
+  knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+  velocity = knockback
+  move_and_slide()`},
+{t:'클릭해서 이동',c:'tv',d:'마우스를 누른 곳을 목표로 저장하고, 가까워질 때까지 direction_to 방향으로 걸어가요. 4픽셀 이내면 멈춰서 떨림을 막아요.',k:`extends CharacterBody2D
+
+var target := Vector2.ZERO
+
+func _ready():
+  target = global_position
+
+func _unhandled_input(event):
+  if event is InputEventMouseButton and event.pressed:
+    target = get_global_mouse_position()
+
+func _physics_process(_delta):
+  if global_position.distance_to(target) > 4.0:
+    velocity = global_position.direction_to(target) * 160.0
+    move_and_slide()`},
+{t:'무기 데이터 Resource',c:'tv',d:'무기 능력치를 Resource로 만들면 .tres 파일로 여러 무기를 인스펙터에서 편집해요. 코드 수정 없이 밸런스를 조절할 수 있어요.',k:`class_name WeaponData
+extends Resource
+
+@export var title := "Pistol"
+@export var damage := 10
+@export var fire_rate := 0.3
+@export var bullet_scene: PackedScene`},
+{t:'설정 저장 ConfigFile',c:'tv',d:'볼륨 같은 설정은 ConfigFile이 편해요. 섹션과 키로 저장하고, load의 반환값이 OK가 아니면 기본값을 써요.',k:`extends Node
+
+func save_settings(volume: float):
+  var cfg := ConfigFile.new()
+  cfg.set_value("audio", "volume", volume)
+  cfg.save("user://settings.cfg")
+
+func load_volume() -> float:
+  var cfg := ConfigFile.new()
+  if cfg.load("user://settings.cfg") != OK:
+    return 1.0
+  return cfg.get_value("audio", "volume", 1.0)`},
+{t:'체력바 UI',c:'2d',d:'ProgressBar의 value를 트윈으로 움직이면 체력이 부드럽게 줄어들어요. 최대값은 max_value에 넣어요.',k:`extends ProgressBar
+
+func set_hp(value: int, max_hp: int):
+  max_value = max_hp
+  var tw := create_tween()
+  tw.tween_property(self, "value", value, 0.25)`},
+{t:'HUD 코인 표시',c:'2d',d:'이벤트 버스의 시그널에 연결해서 값이 바뀔 때만 Label을 갱신해요. %d 서식으로 숫자를 문자열에 넣어요.',k:`extends CanvasLayer
+
+@onready var coin_label: Label = $CoinLabel
+
+func _ready():
+  Events.coin_picked.connect(_on_coin_picked)
+
+func _on_coin_picked(total: int):
+  coin_label.text = "Coins: %d" % total`},
+{t:'메인 메뉴 버튼',c:'2d',d:'버튼의 pressed 시그널을 코드로 연결해요. grab_focus()로 키보드와 패드 조작도 바로 되게 해요.',k:`extends Control
+
+func _ready():
+  $VBox/StartButton.pressed.connect(_on_start)
+  $VBox/QuitButton.pressed.connect(get_tree().quit)
+  $VBox/StartButton.grab_focus()
+
+func _on_start():
+  get_tree().change_scene_to_file("res://main.tscn")`},
+{t:'인벤토리 슬롯 채우기',c:'2d',d:'GridContainer의 기존 자식을 지우고 아이템마다 슬롯 씬을 만들어 붙여요. Dictionary를 for로 돌리면 키가 나와요.',k:`extends GridContainer
+
+@export var slot_scene: PackedScene
+
+func refresh(items: Dictionary):
+  for c in get_children():
+    c.queue_free()
+  for id in items:
+    var slot = slot_scene.instantiate()
+    slot.get_node("Label").text = "%s x%d" % [id, items[id]]
+    add_child(slot)`},
+{t:'데미지 숫자 팝업',c:'2d',d:'set_parallel()로 위로 뜨는 움직임과 투명해지는 효과를 동시에 줘요. "position:y"처럼 속성 경로로 한 축만 움직여요.',k:`extends Label
+
+func show_damage(amount: int, pos: Vector2):
+  text = str(amount)
+  global_position = pos
+  var tw := create_tween().set_parallel()
+  tw.tween_property(self, "position:y", position.y - 30, 0.6)
+  tw.tween_property(self, "modulate:a", 0.0, 0.6)
+  tw.finished.connect(queue_free)`},
+{t:'일시정지 메뉴',c:'2d',d:'PROCESS_MODE_ALWAYS여야 멈춘 상태에서도 입력을 받아요. paused 값에 맞춰 메뉴를 보였다 숨겨요.',k:`extends CanvasLayer
+
+func _ready():
+  process_mode = Node.PROCESS_MODE_ALWAYS
+  hide()
+
+func _unhandled_input(event):
+  if event.is_action_pressed("ui_cancel"):
+    get_tree().paused = not get_tree().paused
+    visible = get_tree().paused`},
+{t:'플레이어 저장·불러오기',c:'2d',d:'위치, 체력, 레벨을 Dictionary에 담아 JSON으로 저장해요. Vector2는 JSON에 바로 못 넣어서 x, y 배열로 바꿔요.',k:`extends Node
+
+const PATH := "user://save.json"
+
+func save_game(player: Node2D):
+  var data := {
+    "pos": [player.global_position.x, player.global_position.y],
+    "hp": player.hp,
+    "level": player.level,
+  }
+  var f := FileAccess.open(PATH, FileAccess.WRITE)
+  f.store_string(JSON.stringify(data))
+
+func load_game(player: Node2D):
+  if not FileAccess.file_exists(PATH):
+    return
+  var f := FileAccess.open(PATH, FileAccess.READ)
+  var data = JSON.parse_string(f.get_as_text())
+  player.global_position = Vector2(data["pos"][0], data["pos"][1])
+  player.hp = data["hp"]
+  player.level = data["level"]`},
+{t:'그룹으로 월드 저장',c:'2d',d:'persist 그룹에 넣은 노드마다 save()를 부르게 하면 저장 대상을 쉽게 늘릴 수 있어요. 각 노드는 자기 데이터를 Dictionary로 돌려줘요.',k:`extends Node
+
+func save_all():
+  var list := []
+  for n in get_tree().get_nodes_in_group("persist"):
+    list.append(n.save())
+  var f := FileAccess.open("user://world.json", FileAccess.WRITE)
+  f.store_string(JSON.stringify(list))`},
+{t:'세이브 슬롯 관리',c:'2d',d:'슬롯 번호로 경로를 만들고, 존재 확인과 삭제는 FileAccess와 DirAccess로 해요.',k:`extends Node
+
+func slot_path(n: int) -> String:
+  return "user://slot_%d.json" % n
+
+func has_slot(n: int) -> bool:
+  return FileAccess.file_exists(slot_path(n))
+
+func delete_slot(n: int):
+  DirAccess.remove_absolute(slot_path(n))`},
+{t:'Resource로 저장',c:'2d',d:'Resource를 ResourceSaver로 .tres에 저장하고 load()로 되살려요. 스탯 클래스를 그대로 저장할 때 편해요.',k:`extends Node
+
+func save_stats(stats: Resource):
+  ResourceSaver.save(stats, "user://stats.tres")
+
+func load_stats() -> Resource:
+  if ResourceLoader.exists("user://stats.tres"):
+    return load("user://stats.tres")
+  return null`},
+{t:'경험치와 레벨업',c:'2d',d:'while로 경험치가 남는 동안 연속 레벨업을 처리해요. 필요 경험치는 레벨에 비례하고, 레벨업은 시그널로 알려요.',k:`extends Node
+
+signal leveled_up(level)
+
+var level := 1
+var xp := 0
+
+func xp_needed() -> int:
+  return level * 100
+
+func add_xp(amount: int):
+  xp += amount
+  while xp >= xp_needed():
+    xp -= xp_needed()
+    level += 1
+    leveled_up.emit(level)`},
+{t:'스탯 포인트 분배',c:'2d',d:'남은 포인트가 있고 존재하는 스탯일 때만 올려요. has()로 잘못된 키를 막아요.',k:`extends Node
+
+var points := 0
+var stats := {"str": 1, "agi": 1, "int": 1}
+
+func spend(stat: String) -> bool:
+  if points <= 0 or not stats.has(stat):
+    return false
+  points -= 1
+  stats[stat] += 1
+  return true`},
+{t:'스킬 데이터 Resource',c:'2d',d:'스킬 정보를 Resource로 만들면 인스펙터에서 스킬을 계속 추가할 수 있어요. Texture2D는 아이콘용이에요.',k:`class_name SkillData
+extends Resource
+
+@export var title := "Fireball"
+@export var cost := 10
+@export var cooldown := 2.0
+@export var damage := 25
+@export var icon: Texture2D`},
+{t:'스킬 쿨다운',c:'2d',d:'스킬마다 다시 쓸 수 있는 시각을 Time.get_ticks_msec()로 저장해요. 타이머 노드 없이도 쿨다운을 관리할 수 있어요.',k:`extends Node
+
+var ready_at := {}
+
+func can_use(skill: SkillData) -> bool:
+  return Time.get_ticks_msec() >= ready_at.get(skill.title, 0)
+
+func use(skill: SkillData):
+  if not can_use(skill):
+    return
+  ready_at[skill.title] = Time.get_ticks_msec() + int(skill.cooldown * 1000)
+  print("Cast ", skill.title)`},
+{t:'스킬 트리 해금',c:'2d',d:'tree에 각 스킬의 선행 스킬 목록을 적어 둬요. 선행 스킬을 모두 배웠을 때만 해금돼요.',k:`extends Node
+
+var unlocked := {}
+var tree := {
+  "fireball": [],
+  "meteor": ["fireball"],
+}
+
+func can_unlock(id: String) -> bool:
+  for req in tree[id]:
+    if not unlocked.has(req):
+      return false
+  return true
+
+func unlock(id: String):
+  if can_unlock(id):
+    unlocked[id] = true`},
+{t:'스킬 단축키 슬롯',c:'2d',d:'"skill_%d" % 번호로 skill_1, skill_2 같은 입력 액션 이름을 만들어요. 입력 맵에 액션을 등록해 두세요.',k:`extends Node
+
+@export var skills: Array[SkillData]
+
+func _unhandled_input(event):
+  for i in skills.size():
+    if event.is_action_pressed("skill_%d" % (i + 1)):
+      print("Use ", skills[i].title)`},
+{t:'범위 스킬',c:'2d',d:'Area2D에 겹쳐 있는 body를 모두 훑어 적 그룹에게만 피해를 줘요.',k:`extends Area2D
+
+func cast_aoe(damage: int):
+  for body in get_overlapping_bodies():
+    if body.is_in_group("enemy"):
+      body.take_damage(damage)`},
+{t:'속도 버프',c:'2d',d:'배율을 바꾸고 await 타이머로 일정 시간 뒤 원래대로 돌려요. 이동 코드에서 speed_mult를 곱해 쓰면 돼요.',k:`extends Node
+
+var speed_mult := 1.0
+
+func apply_speed_buff(mult: float, sec: float):
+  speed_mult = mult
+  await get_tree().create_timer(sec).timeout
+  speed_mult = 1.0`}
+];
+const WD={'2d':['move_and_slide()','CharacterBody2D','Vector2.ZERO','velocity','queue_free()','is_on_floor()','look_at()','create_tween()','Area2D','Sprite2D','instantiate()','get_vector()'],'3d':['CharacterBody3D','Vector3.UP','Camera3D','MeshInstance3D','basis','intersect_ray()','rotate_y()','global_position','BoxMesh.new()','Node3D','Transform3D','direct_space_state'],'co':['@export','@onready','signal','await','extends','match','enum','const','class_name','preload()','emit()','connect()','FileAccess','JSON.stringify()','user://','randf_range()']};
+const $=q=>document.querySelector(q),CN={'2d':'2D','3d':'3D','co':'공통'};S.forEach(s=>{if(s.c=='tv')s.c='2d'});WD.tv=['NavigationAgent2D','move_toward()','direction_to()','distance_to()','get_vector()','Camera2D','get_overlapping_areas()','TileMapLayer','local_to_map()','call_group()','AnimatedSprite2D','is_in_group()','from_angle()','knockback','modulate','ConfigFile','Vector2i','visible_ratio','get_first_node_in_group()','VisibleOnScreenNotifier2D','ProgressBar','DirAccess','ResourceSaver','get_nodes_in_group()','leveled_up','JSON.parse_string()','GridContainer','CanvasLayer','set_parallel()'];
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nz=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+let f='2d',m='type',i=0,raf=0;
+const L=()=>S.filter(s=>f=='all'||s.c==f||(f=='2d'&&s.c=='tv'));
+const nx=()=>{i=(i+1)%L().length;go()};
+const info=s=>`<div class=cd><h3>${s.t}<span class=tg>${CN[s.c]}</span></h3><p>${s.d}</p></div>`;
+function nav(){
+ $('#fl').innerHTML=['all','2d','3d','co'].map(k=>`<button class="b ${f==k?'on':''}" onclick="f='${k}';i=0;go()">${k=='all'?'전체':CN[k]}</button>`).join('');
+ $('#tb').innerHTML=[['type','⌨️ 타자'],['blank','🕳️ 빈칸'],['order','🧩 순서'],['game','🎮 게임']].map(([k,n])=>`<button class="b ${m==k?'on':''}" onclick="m='${k}';go()">${n}</button>`).join('');
+}
+function go(){
+ cancelAnimationFrame(raf);nav();
+ const l=L(),s=l[i%l.length];
+ $('#sb').innerHTML=m=='game'?'':`<select class=in onchange="i=+this.value;go()">${l.map((x,k)=>`<option value=${k} ${k==i%l.length?'selected':''}>${k+1}. ${x.t} (${CN[x.c]})</option>`).join('')}</select><button class=b onclick="nx()">다음 ▶</button>`;
+ ({type:tType,blank:tBlank,order:tOrder,game:tGame})[m](s);
+}
+function tType(s){
+ const ls=s.k.split('\n'),ind=ls.map(x=>x.search(/\S|$/)),P=ls.map(x=>x.trim()).join('\n');
+ $('#main').innerHTML=`<div class=g><div class=cd><pre id=pr></pre><textarea id=ta class=ta autocapitalize=off autocorrect=off autocomplete=off spellcheck=false></textarea><p id=st class=mu>코드를 탭하고 반투명한 글자를 그대로 따라 쳐 보세요. 들여쓰기는 자동이에요.</p></div>${info(s)}</div>`;
+ const ta=$('#ta');let er=0,last='',t=0;
+ const draw=()=>{
+  const v=nz(ta.value);let h=' '.repeat(ind[0]),ln=0;
+  for(let n=0;n<P.length;n++){
+   const c=P[n],k=n<v.length?(v[n]==c?'ok':'bad'):n==v.length?'cur':'gh';
+   if(c=='\n')h+=`<span class=${k}>${k=='ok'||k=='gh'?'':'↵'}</span>\n`+' '.repeat(ind[++ln]);
+   else h+=`<span class=${k}>${esc(c)}</span>`;
+  }
+  $('#pr').innerHTML=h;
+  $('#st').innerHTML=v==P?`🎉 완료! ${Math.round(P.length/((Date.now()-t)/60000))}타/분 · 오타 ${er} <button class="b on" onclick="nx()">다음 ▶</button>`:`진행 ${Math.round(v.length/P.length*100)}% · 오타 ${er}`;
+ };
+ ta.oninput=()=>{const v=nz(ta.value);if(!t)t=Date.now();if(v.length>last.length&&v[v.length-1]!=P[v.length-1])er++;last=v;draw()};
+ draw();ta.focus();
+}
+function tBlank(s){
+ const re=/"[^"]*"|@?[A-Za-z_]\w*/g,toks=[];
+ for(const x of s.k.matchAll(re))if(x[0][0]!='"'&&x[0].replace('@','').length>3)toks.push(x.index);
+ const pick=new Set(toks.sort(()=>Math.random()-.5).slice(0,Math.min(7,Math.ceil(toks.length/3))));
+ let h='',p=0;
+ for(const x of s.k.matchAll(re)){
+  h+=esc(s.k.slice(p,x.index));const t=x[0];
+  h+=pick.has(x.index)?`<input data-a="${t}" style="width:${t.length+1}ch" autocapitalize=off autocorrect=off autocomplete=off spellcheck=false>`:esc(t);
+  p=x.index+t.length;
+ }
+ h+=esc(s.k.slice(p));
+ $('#main').innerHTML=`<div class=g><div class=cd><pre id=pr>${h}</pre><div class=r><button class="b on" id=ck>채점</button><button class=b id=sh>정답 보기</button><button class=b onclick="go()">새 빈칸</button></div><p id=st class=mu>빈칸 ${pick.size}개를 채워 보세요.</p></div>${info(s)}</div>`;
+ const ins=[...document.querySelectorAll('#pr input')];
+ $('#ck').onclick=()=>{let o=0;ins.forEach(x=>{const y=x.value.trim()==x.dataset.a;x.className=y?'ok':'bad';o+=y});$('#st').innerHTML=`${o}/${ins.length} 정답`+(o==ins.length?' 🎉 <button class="b on" onclick="nx()">다음 ▶</button>':' · 틀린 칸은 빨간색이에요.')};
+ $('#sh').onclick=()=>ins.forEach(x=>{x.value=x.dataset.a;x.className='ok'});
+}
+function tOrder(s){
+ const ls=s.k.split('\n').filter(x=>x.trim()),sh=[...ls.keys()].sort(()=>Math.random()-.5),used=new Set();
+ let st=0,er=0;
+ $('#main').innerHTML=`<div class=g><div class=cd><p class=mu id=st></p><pre id=pr></pre><hr style="border:0;border-top:1px dashed var(--bd);margin:10px 0"><div id=pl></div></div>${info(s)}</div>`;
+ const draw=()=>{
+  $('#pr').innerHTML=ls.slice(0,st).map(x=>`<div class=ok>${esc(x)}</div>`).join('');
+  $('#pl').innerHTML=sh.filter(k=>!used.has(k)).map(k=>`<button class=ln data-k=${k}>${esc(ls[k])}</button>`).join('');
+  $('#st').innerHTML=st==ls.length?`🎉 완성! 오답 ${er}번 <button class="b on" onclick="nx()">다음 ▶</button>`:`섞인 줄을 위에서부터 순서대로 눌러 보세요 · 오답 ${er}`;
+ };
+ $('#pl').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;
+  if(ls[k]==ls[st]){used.add(k);st++;draw()}else{er++;b.classList.add('bad');setTimeout(()=>{b.classList.remove('bad');$('#st').firstChild&&0},350);$('#st').textContent=`섞인 줄을 위에서부터 순서대로 눌러 보세요 · 오답 ${er}`}
+ };
+ draw();
+}
+function tGame(){
+ const pool=f=='all'?[].concat(...Object.values(WD)):f=='2d'?WD['2d'].concat(WD.tv):WD[f];
+ let best=0;try{best=+localStorage.getItem('gdbest')||0}catch(e){}
+ $('#main').innerHTML=`<div class=cd><canvas id=cv height=340></canvas><div class=r style="flex-wrap:nowrap"><input id=gi class=in placeholder="떨어지는 단어를 입력" autocapitalize=off autocorrect=off autocomplete=off spellcheck=false><button class="b on" id=gs style="white-space:nowrap">시작</button></div><p class=mu id=gm>필터(${f=='all'?'전체':CN[f]})의 용어가 떨어져요. 최고 점수 ${best}</p></div>`;
+ const cv=$('#cv'),x=cv.getContext('2d'),gi=$('#gi');
+ cv.width=cv.clientWidth;
+ let W=[],sc=0,lv=3,sp=0,last=0,fg='#888',run=0;
+ const draw=(msg)=>{
+  x.clearRect(0,0,cv.width,cv.height);x.font='bold 16px ui-monospace,Menlo,Consolas,monospace';
+  const v=gi.value.trim();
+  W.forEach(w=>{x.fillStyle=fg;x.fillText(w.t,w.x,w.y);if(v&&w.t.startsWith(v)){x.fillStyle='#478cbf';x.fillText(v,w.x,w.y)}});
+  x.fillStyle=fg;x.font='14px system-ui,sans-serif';x.fillText(`점수 ${sc}   ♥ ${lv}`,8,18);
+  if(msg){x.font='bold 22px system-ui,sans-serif';x.textAlign='center';x.fillText(msg,cv.width/2,cv.height/2);x.textAlign='left'}
+ };
+ const loop=now=>{
+  const dt=Math.min(now-last,50)/1000;last=now;sp-=dt;
+  if(sp<=0){sp=Math.max(.7,1.8-sc/400);const t=pool[Math.random()*pool.length|0];W.push({t,x:Math.max(6,Math.random()*(cv.width-t.length*10-12)),y:-4})}
+  W.forEach(w=>w.y+=dt*(45+sc/8));
+  const lost=W.filter(w=>w.y>cv.height);
+  if(lost.length){lv-=lost.length;W=W.filter(w=>w.y<=cv.height)}
+  if(lv<=0){
+   run=0;lv=0;draw('GAME OVER');
+   if(sc>best){best=sc;try{localStorage.setItem('gdbest',best)}catch(e){}}
+   $('#gm').textContent=`점수 ${sc} · 최고 ${best}`;$('#gs').textContent='다시';return;
+  }
+  draw();raf=requestAnimationFrame(loop);
+ };
+ gi.oninput=()=>{const v=gi.value.trim(),k=W.findIndex(w=>w.t==v);if(k>=0){sc+=W[k].t.length*10;W.splice(k,1);gi.value=''}};
+ $('#gs').onclick=()=>{cancelAnimationFrame(raf);fg=getComputedStyle(cv).color;W=[];sc=0;lv=3;sp=0;run=1;gi.value='';gi.focus();$('#gm').textContent='집중! 바닥에 닿으면 목숨이 줄어요.';last=performance.now();raf=requestAnimationFrame(loop)};
+ fg=getComputedStyle(cv).color;draw('시작을 눌러 보세요');
+}
+go();
+</script>
+</body>
+</html>
